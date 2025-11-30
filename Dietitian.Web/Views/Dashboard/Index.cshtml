@@ -1,0 +1,1053 @@
+﻿@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Ana Sayfa";
+}
+
+@section Styles{
+    <style>
+        /* === FULL-BLEED: container sınırını kaldırıp sayfayı kapla === */
+        .full-bleed {
+            width: 100vw;
+            position: relative;
+            left: 50%;
+            right: 50%;
+            margin-left: -50vw;
+            margin-right: -50vw;
+        }
+
+        /* === HERO / CAROUSEL === */
+        .dashboard-carousel {
+            position: relative;
+        }
+
+        .dashboard-slide {
+            position: relative;
+            height: 60vh;
+            min-height: 700px;
+            background-position: center center;
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+
+        .dashboard-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,.38);
+            z-index: 1;
+        }
+
+        .dashboard-caption {
+            position: relative;
+            z-index: 2;
+            color: #fff;
+        }
+
+        .hero-eyebrow {
+            letter-spacing: .06em;
+            font-weight: 700;
+            opacity: .95;
+            font-size: 1.5rem;
+        }
+
+        .hero-title {
+            font-weight: 900;
+            font-size: clamp(3rem,5vw + 1rem,4.5rem);
+            line-height: 1.2;
+            margin-bottom: .7rem;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.3rem,1.6vw + .8rem,1.9rem);
+            opacity: .95;
+        }
+
+        /* Typewriter (satıra sarma açık) */
+        .typewriter {
+            position: relative;
+            white-space: normal;
+            overflow: visible;
+            word-break: break-word;
+        }
+
+        .typewriter::after {
+            content: "";
+            display: inline-block;
+            width: .12em;
+            height: 1em;
+            margin-left: .1em;
+            background: #fff;
+            vertical-align: -.1em;
+            animation: blinkCursor .8s step-end infinite;
+        }
+
+        @@keyframes blinkCursor {
+            0%, 100% {
+                opacity: 0
+            }
+
+            50% {
+                opacity: 1
+            }
+        }
+
+        /* Indicators */
+        .carousel-indicators [data-bs-target] {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        /* Responsive */
+        @@media (max-width: 768px) {
+            .dashboard-slide {
+                height: 70vh;
+                min-height: 400px;
+            }
+        }
+
+        /* === SU İÇ HATIRLATICI === */
+        .water-reminder {
+            position: fixed;
+            top: calc(var(--navbar-h, 120px) + 20px);
+            left: 50%;
+            transform: translateX(-50%);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 300px;
+            height: 300px;
+            border-radius: 30px;
+            background: linear-gradient(135deg, rgba(0,123,255,.98), rgba(0,170,255,.98));
+            color: #fff;
+            font-weight: 900;
+            font-size: 1.5rem;
+            z-index: 9999;
+            box-shadow: 0 20px 60px rgba(0,0,0,.3);
+            opacity: 0;
+            transition: opacity .35s ease, transform .35s ease;
+            text-align: center;
+        }
+
+        .water-reminder.is-visible {
+            display: flex;
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+
+        .water-reminder .icon {
+            width: 90px;
+            height: 90px;
+            flex: 0 0 90px;
+            border-radius: 18px;
+            background: rgba(255,255,255,.18);
+            display: grid;
+            place-items: center;
+            font-size: 3rem;
+        }
+
+        .water-reminder .text {
+            line-height: 1.2;
+        }
+
+        .water-reminder .close-btn {
+            background: transparent;
+            border: 0;
+            color: #fff;
+            font-size: 1.8rem;
+            line-height: 1;
+            cursor: pointer;
+            margin-left: 8px;
+        }
+
+        @@media (max-width: 640px) {
+            .water-reminder {
+                font-size: 1.3rem;
+                padding: 22px 24px;
+            }
+
+            .water-reminder .icon {
+                width: 56px;
+                height: 56px;
+                font-size: 1.6rem;
+            }
+        }
+
+        /* === PLAN KARTLARI (Paketlerimiz) === */
+        .plan-card {
+            border: 0;
+            border-radius: 0;
+            overflow: visible;
+            box-shadow: none;
+            transition: transform .18s ease;
+            background: transparent;
+        }
+
+        .plan-card:focus-within, .plan-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .plan-link {
+            position: relative;
+            display: block;
+            text-decoration: none;
+            color: inherit;
+            outline: none;
+            border-radius: 18px;
+        }
+
+        .plan-media {
+            position: relative;
+            width: 100%;
+            max-width: none;
+            aspect-ratio: 1/1;
+            background: #f3f4f6;
+            overflow: hidden;
+            margin-inline: auto;
+            border-radius: 24px;
+        }
+
+        .plan-img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .plan-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(0,0,0,0) 20%, rgba(0,0,0,.55) 100%);
+            display: grid;
+            place-items: end center;
+            padding: 18px;
+            color: #fff;
+            opacity: 0;
+            transition: opacity .2s;
+        }
+
+        .plan-link:hover .plan-overlay, .plan-link:focus .plan-overlay {
+            opacity: 1;
+        }
+
+        .plan-cta {
+            background: rgba(255,255,255,.14);
+            backdrop-filter: blur(3px);
+            border-radius: 12px;
+            padding: 10px 14px;
+            font-weight: 800;
+            letter-spacing: .3px;
+        }
+
+        .plan-body {
+            padding: 14px 0 0 0;
+            text-align: center;
+        }
+
+        .plan-title {
+            font-size: 1.1rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .plan-text {
+            color: #555;
+            margin: 0;
+        }
+
+        .row-plans {
+            display: flex;
+            flex-wrap: nowrap;
+            gap: 28px 32px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior-x: contain;
+            padding-bottom: 8px;
+            scroll-snap-type: x mandatory;
+        }
+
+        .row-plans > [class*="col-"] {
+            flex: 0 0 calc((100% - 64px) / 3);
+            max-width: calc((100% - 64px) / 3);
+            scroll-snap-align: start;
+        }
+
+        .plan-link:focus .plan-overlay {
+            outline: 3px solid #22c55e;
+            outline-offset: -3px;
+            opacity: 1;
+        }
+
+        /* === HESAPLAYALIM (BMI) === */
+        .bmi-card {
+            border: 0;
+            border-radius: 20px;
+            background: #f8faf9;
+            padding: 28px;
+        }
+
+        .bmi-label {
+            font-weight: 900;
+            color: #4b7054;
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+        }
+
+        .bmi-row {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 14px;
+            align-items: center;
+            margin-bottom: 26px;
+        }
+
+        .value-pill {
+            min-width: 82px;
+            justify-self: end;
+            background: #e9ecef;
+            border-radius: 14px;
+            padding: 8px 12px;
+            font-weight: 800;
+        }
+
+        .calc-btn {
+            height: 56px;
+            border-radius: 14px;
+            font-weight: 900;
+            letter-spacing: .6px;
+        }
+
+        .calc-btn:disabled {
+            opacity: .6;
+        }
+
+        /* Gender */
+        .gender-wrap {
+            display: flex;
+            gap: 22px;
+            margin: 6px 0 20px;
+            justify-content: center;
+        }
+
+        .gender-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 1.5rem;
+            font-size: 1.2rem;
+            border: 2px solid #6A8C69;
+            border-radius: 12px;
+            background: #f9f9f9;
+            color: #024554;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 120px;
+        }
+
+        .gender-btn .gender-ico {
+            font-size: 2rem;
+            margin-bottom: .4rem;
+        }
+
+        .gender-btn.active {
+            background: #6A8C69;
+            color: #fff;
+            border-color: #6A8C69;
+            transform: scale(1.05);
+        }
+
+        .gender-btn:hover, .gender-btn:focus, .gender-btn:active {
+            background: #4b7054;
+            border-color: #4b7054;
+            color: #fff;
+            transform: scale(1.05);
+        }
+
+        /* Sliders */
+        .bmi-slider {
+            appearance: none;
+            width: 100%;
+            height: 10px;
+            border-radius: 6px;
+            background: linear-gradient(90deg,#6abf69 var(--fill,0%),#c9c9c9 0%);
+            outline: none;
+        }
+
+        .bmi-slider::-webkit-slider-thumb {
+            appearance: none;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: #6abf69;
+            border: 2px solid #2e7d32;
+        }
+
+        .bmi-slider::-moz-range-thumb {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: #6abf69;
+            border: 2px solid #2e7d32;
+        }
+
+        .bmi-result {
+            display: none;
+            margin-top: 18px;
+            padding: 18px;
+            border-radius: 16px;
+            background: #eef7f0;
+        }
+
+        .bmi-result strong {
+            font-size: 1.2rem;
+        }
+
+        /* === BKI KATEGORİ KUTULARI === */
+        .bmi-cats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-top: 16px;
+        }
+
+        .bmi-box {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem 1rem;
+            border-radius: 12px;
+            color: #fff;
+            font-weight: 600;
+            position: relative;
+            transition: transform .2s ease, box-shadow .2s ease, opacity .2s ease;
+        }
+
+        .bmi-box .badge {
+            position: absolute;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255,255,255,0.3);
+            color: #fff;
+            font-size: .8rem;
+            padding: 4px 10px;
+            border-radius: 12px;
+        }
+
+        .bmi-box small {
+            display: block;
+            font-weight: 700;
+            opacity: .95;
+            margin-top: 6px;
+        }
+
+        .bmi-box.is-active {
+            opacity: 1;
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 12px 30px rgba(0,0,0,.14);
+        }
+
+        /* Yanıp sönme animasyonu */
+        @@keyframes blinkBox {
+            0%, 100% {
+                opacity: 1;
+                transform: translateY(-2px) scale(1.02);
+                box-shadow: 0 12px 30px rgba(0,0,0,.14);
+            }
+
+            50% {
+                opacity: .75;
+                transform: translateY(-4px) scale(1.05);
+                box-shadow: 0 16px 40px rgba(0,0,0,.22);
+            }
+        }
+
+        .bmi-box.blink {
+            animation: blinkBox .9s ease-in-out 6;
+        } /* ~5.4s sürede 6 kez */
+
+        /* Renkler */
+        .bmi-under {
+            background: #99E699;
+        } /* daha görünür açık yeşil */
+
+        .bmi-normal {
+            background: #6A8C69;
+        }
+
+        .bmi-over {
+            background: #53736A;
+        }
+
+        .bmi-obese {
+            background: #024554;
+        }
+
+        @@media (max-width: 576px) {
+            .bmi-cats {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        /* === SIK SORULAN SORULAR === */
+        .faq-header {
+            background: url('@Url.Content("~/sikcasorulansorular.png")') no-repeat center center/cover;
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            margin-bottom: 2rem;
+            border-radius: 0;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+        }
+        .faq-header:after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: 1;
+        }
+
+            .faq-header h1 {
+                color: white;
+                z-index: 2;
+                font-size: clamp(1.8rem, 4vw, 3rem);
+                font-weight: 900;
+                text-shadow: 0 2px 4px rgba(0,0,0,.3);
+                letter-spacing: 1px;
+            }
+
+        .faq-header .breadcrumb {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 2;
+            padding: 0;
+        }
+
+        .accordion-item {
+            border: 0;
+            background-color: transparent;
+            margin-bottom: 8px;
+        }
+        .accordion-button {
+            /* Bu mevcut kodunuzdaki stil */
+            background-color: #EBF3E8; /* Açık gri-yeşil bir ton */
+            border-radius: 12px;
+            font-weight: 600;
+            color: #4b7054; /* Metin rengi gri-yeşil */
+            transition: all 0.2s ease-in-out;
+            box-shadow: none !important;
+        }
+
+            .accordion-button:not(.collapsed) {
+                /* Akordiyon açıldığında değişen stil */
+                background-color: #d1e7c5; /* Biraz daha koyu bir gri-yeşil */
+                color: #2a3c26; /* Koyu yeşil metin rengi */
+                transform: translateY(-2px);
+            }
+
+        .accordion-body {
+            background-color: #f7f7f7;
+            border-radius: 0 0 12px 12px;
+            padding: 1.5rem;
+            line-height: 1.6;
+        }
+    </style>
+}
+
+<div class="full-bleed">
+    <div id="dashboardCarousel" class="carousel slide carousel-fade dashboard-carousel" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#dashboardCarousel" data-bs-slide-to="0" class="active" aria-label="1"></button>
+            <button type="button" data-bs-target="#dashboardCarousel" data-bs-slide-to="1" aria-label="2"></button>
+            <button type="button" data-bs-target="#dashboardCarousel" data-bs-slide-to="2" aria-label="3"></button>
+            <button type="button" data-bs-target="#dashboardCarousel" data-bs-slide-to="3" aria-label="4"></button>
+        </div>
+
+        <div class="carousel-inner">
+            <div class="carousel-item active" data-bs-interval="6000">
+                <section class="dashboard-slide" style="background-image:url('@Url.Content("~/dashboard1.png")')">
+                    <div class="dashboard-overlay"></div>
+                    <div class="container h-100">
+                        <div class="row h-100 align-items-center">
+                            <div class="col-lg-8 dashboard-caption">
+                                <div class="hero-eyebrow">YENİ BİR BAŞLANGIÇ</div>
+                                <h1 class="hero-title typewriter" data-text="Hazır mısın?">Hazır mısın?</h1>
+                                <p class="hero-subtitle">Sağlıklı bir yaşam için ilk adımı at.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <div class="carousel-item" data-bs-interval="8000">
+                <section class="dashboard-slide" style="background-image:url('@Url.Content("~/dashboard2.png")')">
+                    <div class="dashboard-overlay"></div>
+                    <div class="container h-100">
+                        <div class="row h-100 align-items-center">
+                            <div class="col-lg-8 dashboard-caption">
+                                <div class="hero-eyebrow">DENGELİ BESLENME</div>
+                                <h2 class="hero-title typewriter" data-text="Daha sağlıklı bir hayata başlamak için">Daha sağlıklı bir hayata başlamak için</h2>
+                                <p class="hero-subtitle">Beslenme alışkanlıklarını adım adım dönüştürelim.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <div class="carousel-item" data-bs-interval="6000">
+                <section class="dashboard-slide" style="background-image:url('@Url.Content("~/dashboard3.png")')">
+                    <div class="dashboard-overlay"></div>
+                    <div class="container h-100">
+                        <div class="row h-100 align-items-center">
+                            <div class="col-lg-8 dashboard-caption">
+                                <div class="hero-eyebrow">KİŞİSEL PLANLAR</div>
+                                <h2 class="hero-title typewriter" data-text="Hedefini Belirle">Hedefini Belirle</h2>
+                                <p class="hero-subtitle">Kilo vermek, formunu korumak veya güçlenmek—hangisi senin yolun?</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <div class="carousel-item" data-bs-interval="6000">
+                <section class="dashboard-slide" style="background-image:url('@Url.Content("~/dashboard4.png")')">
+                    <div class="dashboard-overlay"></div>
+                    <div class="container h-100">
+                        <div class="row h-100 align-items-center">
+                            <div class="col-lg-8 dashboard-caption">
+                                <div class="hero-eyebrow">ŞİMDİ ZAMANI</div>
+                                <h2 class="hero-title typewriter" data-text="Bugün Başla!">Bugün Başla!</h2>
+                                <p class="hero-subtitle">Küçük adımlar büyük değişimlere dönüşür, hemen başla.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#dashboardCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#dashboardCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </div>
+</div>
+
+<div id="waterReminder" class="water-reminder" role="alert" aria-live="polite" aria-atomic="true">
+    <div class="icon">💧</div>
+    <div class="text">Bir bardak su içmeyi unutma!</div>
+    <button type="button" class="close-btn" aria-label="Kapat">×</button>
+</div>
+
+<section id="about" class="section py-5">
+    <div class="container">
+        <h2 class="mb-4 text-center" style="font-size: 2.5rem; font-weight: 900; color: #4b7054;">
+            Hakkımızda
+        </h2>
+        <p>
+            Sağlıklı beslenmeyi herkes için ulaşılabilir kılmak amacıyla buradayız.
+            Uzman diyetisyen kadromuzla kişiye özel planlar oluşturuyoruz.
+        </p>
+    </div>
+</section>
+
+<section id="plans" class="section py-5">
+    <div class="container">
+        <h2 class="mb-4 text-center" style="font-size: 2.5rem; font-weight: 900; color: #4b7054;">
+            Paketlerimiz
+        </h2>
+
+        <div class="row row-plans">
+            <div class="col-12 col-md-4">
+                <article class="plan-card h-100">
+                    <a class="plan-link d-block text-center"
+                       href='@Url.Action("Paketlerimiz","Dashboard")'
+                       aria-label="Online Diyet Programı, detaylı bilgi için tıklayın">
+                        <div class="plan-media">
+                            <img class="plan-img" src="@Url.Content("~/program1.png")"
+                                 alt="Online Diyet Programı" width="500" height="500" loading="lazy" />
+                            <div class="plan-overlay">
+                                <div class="plan-cta"></div>
+                            </div>
+                        </div>
+                    </a>
+                    <div class="plan-body">
+                        <h3 class="plan-title">Online Diyet Programı</h3>
+                    </div>
+                </article>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <article class="plan-card h-100">
+                    <a class="plan-link d-block text-center"
+                       href='@Url.Action("Paketlerimiz","Dashboard")'
+                       aria-label="Yüz Yüze Diyet Programı, detaylı bilgi için tıklayın">
+                        <div class="plan-media">
+                            <img class="plan-img" src="@Url.Content("~/program2.png")"
+                                 alt="Yüz Yüze Diyet Programı" width="500" height="500" loading="lazy" />
+                            <div class="plan-overlay">
+                                <div class="plan-cta"></div>
+                            </div>
+                        </div>
+                    </a>
+                    <div class="plan-body">
+                        <h3 class="plan-title">Yüz Yüze Diyet Programı</h3>
+                    </div>
+                </article>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <article class="plan-card h-100">
+                    <a class="plan-link d-block text-center"
+                       href='@Url.Action("Paketlerimiz","Dashboard")'
+                       aria-label="Detoks Programı, detaylı bilgi için tıklayın">
+                        <div class="plan-media">
+                            <img class="plan-img" src="@Url.Content("~/program3.png")"
+                                 alt="Detoks Programı" width="500" height="500" loading="lazy" />
+                            <div class="plan-overlay">
+                                <div class="plan-cta"></div>
+                            </div>
+                        </div>
+                    </a>
+                    <div class="plan-body">
+                        <h3 class="plan-title">Detoks Programı</h3>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="calc" class="section py-5">
+    <div class="container">
+        <h2 class="mb-4 text-center" style="font-size:2.5rem;font-weight:900;color:#4b7054;">
+            Hesaplayalım
+        </h2>
+
+        <div class="row justify-content-center">
+            <div class="col-12 col-lg-8">
+                <div class="bmi-card">
+                    <div class="gender-wrap" role="group" aria-label="Cinsiyet">
+                        <button type="button" class="gender-btn active" data-gender="female" aria-pressed="true">
+                            <div class="gender-ico">🚺</div><div class="gender-cap">Kadın</div>
+                        </button>
+                        <button type="button" class="gender-btn" data-gender="male" aria-pressed="false">
+                            <div class="gender-ico">🚹</div><div class="gender-cap">Erkek</div>
+                        </button>
+                    </div>
+
+                    <div class="bmi-label">Kilonuz (Kg)</div>
+                    <div class="bmi-row">
+                        <input id="w" class="bmi-slider" type="range" min="30" max="200" step="1" value="55" aria-label="Kilo (kg)" />
+                        <div class="value-pill"><span id="wOut">55</span></div>
+                    </div>
+
+                    <div class="bmi-label">Boyunuz (Cm)</div>
+                    <div class="bmi-row">
+                        <input id="h" class="bmi-slider" type="range" min="120" max="220" step="1" value="170" aria-label="Boy (cm)" />
+                        <div class="value-pill"><span id="hOut">170</span></div>
+                    </div>
+
+                    <button id="calcBtn" class="btn btn-secondary w-100 calc-btn">
+                        <span style="font-weight:900;letter-spacing:.6px">HESAPLA</span>
+                    </button>
+
+                    <div id="bmiResult" class="bmi-result" role="status" aria-live="polite">
+                        <div><strong>BKI:</strong> <span id="bmiVal">-</span></div>
+                        <div><strong>Durum:</strong> <span id="bmiCat">-</span></div>
+                    </div>
+
+                    <div class="bmi-cats" aria-hidden="true">
+                        <div id="bmiUnder" class="bmi-box bmi-under">
+                            <div class="badge">VKI &lt; 18.5</div>
+                            ZAYIF
+                            <small>18.5 altı</small>
+                        </div>
+                        <div id="bmiNormal" class="bmi-box bmi-normal">
+                            <div class="badge">18.5 – 24.9</div>
+                            SAĞLIKLI
+                            <small>Normal</small>
+                        </div>
+                        <div id="bmiOver" class="bmi-box bmi-over">
+                            <div class="badge">25 – 29.9</div>
+                            KİLOLU
+                            <small>Fazla kilo</small>
+                        </div>
+                        <div id="bmiObese" class="bmi-box bmi-obese">
+                            <div class="badge">30 &lt; VKI</div>
+                            OBEZ
+                            <small>30 ve üzeri</small>
+                        </div>
+                    </div>
+                    </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="tips" class="section py-5 ">
+    <div class="container">
+        <h2 class="mb-4 text-center" style="font-size: 2.5rem; font-weight: 900; color: #4b7054;">
+            Diyetisyenimizden Öneriler
+        </h2>
+        <ul class="list-unstyled">
+            <li class="mb-2">• Günde en az 8 bardak su iç.</li>
+            <li class="mb-2">• Her öğünde tabağını renklendir (sebze/meyve).</li>
+            <li class="mb-2">• İşlenmiş şeker yerine tam gıdaları tercih et.</li>
+        </ul>
+    </div>
+</section>
+
+
+<div class="full-bleed">
+    <header class="faq-header">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+               
+            </ol>
+        </nav>
+        <h1 class="text-center">Sık Sorulan Sorular</h1>
+    </header>
+</div>
+
+<section id="faq" class="section py-5">
+    <div class="container">
+        <div class="accordion" id="accordionFaq">
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingOne">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
+                        1. Bölgesel zayıflama için ne yapılmalı?
+                    </button>
+                </h2>
+                <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#accordionFaq">
+                    <div class="accordion-body">
+                        </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingTwo">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                        2. Diyette çikolata yenir mi?
+                    </button>
+                </h2>
+                <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#accordionFaq">
+                    <div class="accordion-body">
+                        </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingThree">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                        3. Bir ayda kaç kilo verebilirim? Aylık ideal kilo kaybı ne kadar olmalıdır?
+                    </button>
+                </h2>
+                <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#accordionFaq">
+                    <div class="accordion-body">
+                        </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingFour">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                        4. Limonlu su içmek zayıflatır mı?
+                    </button>
+                </h2>
+                <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#accordionFaq">
+                    <div class="accordion-body">
+                        </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingFive">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+                        5. Bitkisel zayıflama yöntemleri nedir? Zayıflatan bitki çayları nelerdir?
+                    </button>
+                </h2>
+                <div id="collapseFive" class="accordion-collapse collapse" aria-labelledby="headingFive" data-bs-parent="#accordionFaq">
+                    <div class="accordion-body">
+                        </div>
+                </div>
+            </div>
+            
+            </div>
+    </div>
+</section>
+
+
+@section Scripts{
+    <script>
+        (function() {
+            /* ==== TYPEWRITER ==== */
+            const SPEED = 50;
+            const SELECTOR = '.typewriter';
+
+            function typewrite(el, speed = SPEED) {
+                const text = (el.getAttribute('data-text') || el.textContent || '').trim();
+                const chars = [...text];
+                el.textContent = '';
+                let i = 0;
+                const timer = setInterval(() => {
+                    el.textContent += chars[i];
+                    i++;
+                    if (i >= chars.length) clearInterval(timer);
+                }, speed);
+            }
+
+            document.addEventListener('DOMContentLoaded', () => {
+                const active = document.querySelector('#dashboardCarousel .carousel-item.active');
+                if (active) active.querySelectorAll(SELECTOR).forEach(el => typewrite(el));
+            });
+
+            const carousel = document.getElementById('dashboardCarousel');
+            if (carousel) {
+                carousel.addEventListener('slide.bs.carousel', (e) => {
+                    const nextItem = e.relatedTarget;
+                    if (!nextItem) return;
+                    nextItem.querySelectorAll(SELECTOR).forEach(el => {
+                        const t = (el.getAttribute('data-text') || el.textContent || '').trim();
+                        el.setAttribute('data-text', t);
+                        el.textContent = '';
+                    });
+                });
+                carousel.addEventListener('slid.bs.carousel', (e) => {
+                    const shown = e.relatedTarget;
+                    if (!shown) return;
+                    shown.querySelectorAll(SELECTOR).forEach(el => typewrite(el));
+                });
+            }
+
+            /* ==== SU İÇ HATIRLATICI ==== */
+            const reminder = document.getElementById('waterReminder');
+            const closeBtn = reminder.querySelector('.close-btn');
+
+            function showWaterReminder() {
+                reminder.classList.remove('is-visible');
+                reminder.offsetHeight; // reflow
+                reminder.classList.add('is-visible');
+                setTimeout(() => {
+                    reminder.classList.remove('is-visible');
+                }, 10000);
+            }
+
+            setTimeout(() => {
+                showWaterReminder();
+                setInterval(showWaterReminder, 60000);
+            }, 60000);
+
+            closeBtn.addEventListener('click', () => {
+                reminder.classList.remove('is-visible');
+            });
+
+            /* ==== BMI HESAPLAYICI ==== */
+            const w = document.getElementById('w');
+            const h = document.getElementById('h');
+            const wOut = document.getElementById('wOut');
+            const hOut = document.getElementById('hOut');
+            const calcBtn = document.getElementById('calcBtn');
+            const bmiBox = document.getElementById('bmiResult');
+            const bmiVal = document.getElementById('bmiVal');
+            const bmiCat = document.getElementById('bmiCat');
+
+            function updateSliderFill(input) {
+                const min = +input.min,
+                    max = +input.max,
+                    val = +input.value;
+                const pct = ((val - min) / (max - min)) * 100;
+                input.style.setProperty('--fill', `${pct}%`);
+            }
+
+            function syncOutputs() {
+                if (!w || !h) return;
+                wOut.textContent = w.value;
+                hOut.textContent = h.value;
+                updateSliderFill(w);
+                updateSliderFill(h);
+            }
+            [w, h].forEach(el => {
+                if (!el) return;
+                el.addEventListener('input', syncOutputs);
+                updateSliderFill(el);
+            });
+            syncOutputs();
+
+            function bmiCategory(bmi) {
+                if (bmi < 18.5) return "Zayıf";
+                if (bmi < 25) return "Normal";
+                if (bmi < 30) return "Fazla kilolu";
+                return "Obez";
+            }
+
+            // BKI kutularını vurgulama + yanıp sönme
+            const boxes = {
+                under: document.getElementById('bmiUnder'),
+                normal: document.getElementById('bmiNormal'),
+                over: document.getElementById('bmiOver'),
+                obese: document.getElementById('bmiObese')
+            };
+
+            function clearBoxes() {
+                Object.values(boxes).forEach(b => {
+                    b.classList.remove('is-active');
+                    b.classList.remove('blink');
+                });
+            }
+
+            function highlightByBmi(bmi) {
+                clearBoxes();
+                let target = null;
+                if (bmi < 18.5) target = boxes.under;
+                else if (bmi < 25) target = boxes.normal;
+                else if (bmi < 30) target = boxes.over;
+                else target = boxes.obese;
+
+                if (!target) return;
+                // aktif görünüm
+                target.classList.add('is-active');
+                // yanıp sönme animasyonu (6 tekrar ~5.4s)
+                target.classList.add('blink');
+                setTimeout(() => target.classList.remove('blink'), 5400);
+            }
+
+            if (calcBtn) {
+                calcBtn.addEventListener('click', () => {
+                    const kg = parseFloat(w.value);
+                    const cm = parseFloat(h.value);
+                    const m = cm / 100.0;
+                    const bmi = kg / (m * m);
+                    const rounded = Math.round(bmi * 10) / 10; // 1 ondalık
+                    bmiVal.textContent = String(rounded).replace('.', ',');
+                    const cat = bmiCategory(bmi);
+                    bmiCat.textContent = cat;
+                    bmiBox.style.display = 'block';
+                    highlightByBmi(bmi);
+                });
+            }
+
+            // gender görsel vurgusu
+            document.querySelectorAll('.gender-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.gender-btn').forEach(b => {
+                        b.classList.remove('active');
+                        b.setAttribute('aria-pressed', 'false');
+                    });
+                    btn.classList.add('active');
+                    btn.setAttribute('aria-pressed', 'true');
+                });
+            });
+        })();
+    </script>
+}

@@ -1,0 +1,213 @@
+﻿@* Views/Shared/_Layout.cshtml *@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - Diyetisyen</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Dietitian.Web.styles.css" asp-append-version="true" />
+
+    @RenderSection("Styles", required: false)
+
+    <style>
+        :root {
+            --navbar-h: 100px;
+            --brand-green: #4b7054; /* hover */
+            --brand-green-dark: #3b5943; /* aktif */
+        }
+
+        .site-navbar {
+            position: fixed;
+            inset: 0 0 auto 0;
+            z-index: 1030;
+            background: #fff;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        .navbar-holder {
+            position: relative;
+            height: var(--navbar-h);
+        }
+
+        body {
+            margin: 0;
+            padding-top: var(--navbar-h);
+        }
+
+        .navbar-center-brand {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%,-50%);
+            z-index: 1;
+        }
+
+        .logo-video {
+            height: 110px;
+            width: auto;
+            display: block;
+        }
+
+        .auth-left {
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            width: 45%;
+        }
+
+        .menu-right {
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            width: 45%;
+            justify-content: flex-end;
+        }
+
+        .login-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: .45rem;
+            padding: .5rem .9rem;
+            border: 1px solid #d1d5db;
+            border-radius: 9999px;
+            background: #fff;
+            color: #111;
+            font-weight: 600;
+            text-decoration: none;
+            box-shadow: 0 1px 2px rgba(0,0,0,.05);
+            transition: .2s;
+        }
+        .login-pill:hover {
+            background: var(--brand-green);
+            color: #fff;
+            box-shadow: 0 6px 16px rgba(0,0,0,.1);
+            transform: translateY(-1px);
+        }
+
+        .top-link {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 8px;
+            color: #111;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: color .2s, background .2s;
+        }
+        .top-link:hover,
+        .top-link:focus-visible {
+            color: #fff;
+            background: var(--brand-green);
+            border-radius: 6px;
+            padding: 6px 10px;
+            outline: none;
+        }
+        .top-link.is-active {
+            color: #fff;
+            background: var(--brand-green-dark);
+            border-radius: 6px;
+            padding: 6px 10px;
+        }
+
+        @@media (max-width:992px) {
+            :root { --navbar-h: 90px; }
+            .logo-video { height: 80px; }
+            .auth-left, .menu-right {
+                position: static;
+                transform: none;
+                width: 100%;
+                justify-content: center;
+                margin-top: .25rem;
+            }
+            .top-link { font-size: 1rem; }
+        }
+
+        @@media (max-width:576px) {
+            :root { --navbar-h: 80px; }
+            .logo-video { height: 64px; }
+            .login-pill {
+                padding: .45rem .8rem;
+                font-size: .9rem;
+            }
+            .top-link { font-size: .95rem; }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <nav class="navbar site-navbar" role="navigation" aria-label="Ana gezinme">
+        <div class="container-lg navbar-holder">
+
+            <!-- Sol taraf: login/logout ve linkler -->
+            <div class="auth-left">
+                @if (User?.Identity?.IsAuthenticated ?? false)
+                {
+                    <span class="me-2 fw-semibold">Merhaba, @User.Identity!.Name</span>
+                    <a class="login-pill" asp-controller="Account" asp-action="Logout" title="Çıkış Yap">Çıkış Yap</a>
+                }
+                else
+                {
+                    <a class="login-pill" asp-controller="Account" asp-action="Login" title="Giriş Yap">Giriş Yap</a>
+                }
+
+                <a class="top-link" asp-controller="Dashboard" asp-action="Index">Hakkımızda</a>
+                <a class="top-link" asp-controller="Dashboard" asp-action="Paketlerimiz">Paketlerimiz</a>
+            </div>
+
+            <!-- Ortada logo/video -->
+            <a class="navbar-center-brand" asp-controller="Dashboard" asp-action="Index" aria-label="Anasayfa">
+                <video class="logo-video" autoplay loop muted playsinline preload="auto">
+                    <source src="~/dietitian1.mp4" type="video/mp4" />
+                </video>
+            </a>
+
+            <!-- Sağ taraf: ek menüler -->
+            <div class="menu-right">
+                <a class="top-link" asp-controller="Dashboard" asp-action="Hesaplayalim">Hesaplayalım</a>
+                <a class="top-link" asp-controller="Dashboard" asp-action="DiyetisyenimizdenOneriler">Diyetisyenimizden Öneriler</a>
+            </div>
+
+        </div>
+    </nav>
+</header>
+
+@{
+    var mainContainerClass = IsSectionDefined("FullWidth") ? "container-fluid px-0" : "container";
+}
+<div class="@mainContainerClass">
+    <main role="main" class="pb-3">
+        @RenderBody()
+    </main>
+</div>
+
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="~/js/site.js" asp-append-version="true"></script>
+
+<script>
+    // Aktif menüyü işaretle
+    document.addEventListener('click', e => {
+        const a = e.target.closest('.top-link'); if (!a) return;
+        document.querySelectorAll('.top-link').forEach(x => {
+            x.classList.remove('is-active'); x.removeAttribute('aria-current');
+        });
+        a.classList.add('is-active'); a.setAttribute('aria-current', 'page');
+    });
+</script>
+
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

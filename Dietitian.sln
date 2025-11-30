@@ -1,0 +1,70 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 25.0.1706.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Dietitian.Api", "Dietitian.Api\Dietitian.Api.csproj", "{9AE9E517-6A30-43DF-805E-2268F7E34D01}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Dietitian.Application", "Dietitian.Application\Dietitian.Application.csproj", "{0E8783E8-D629-49B3-9FD1-47CBC3FEE07A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Dietitian.Domain", "Dietitian.Domain\Dietitian.Domain.csproj", "{ACCB3E0A-1E4C-4239-85CE-6091E40DD438}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Dietitian.Data", "Dietitian.Data\Dietitian.Data.csproj", "{CB76FECC-EF94-4D4E-B213-225221BBF47D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Dietitian.Web", "Dietitian.Web\Dietitian.Web.csproj", "{446D1BA9-77C5-488A-AFF1-121D88A23F6E}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{9AE9E517-6A30-43DF-805E-2268F7E34D01}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9AE9E517-6A30-43DF-805E-2268F7E34D01}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9AE9E517-6A30-43DF-805E-2268F7E34D01}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9AE9E517-6A30-43DF-805E-2268F7E34D01}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0E8783E8-D629-49B3-9FD1-47CBC3FEE07A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0E8783E8-D629-49B3-9FD1-47CBC3FEE07A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0E8783E8-D629-49B3-9FD1-47CBC3FEE07A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0E8783E8-D629-49B3-9FD1-47CBC3FEE07A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{ACCB3E0A-1E4C-4239-85CE-6091E40DD438}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{ACCB3E0A-1E4C-4239-85CE-6091E40DD438}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{ACCB3E0A-1E4C-4239-85CE-6091E40DD438}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{ACCB3E0A-1E4C-4239-85CE-6091E40DD438}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CB76FECC-EF94-4D4E-B213-225221BBF47D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CB76FECC-EF94-4D4E-B213-225221BBF47D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CB76FECC-EF94-4D4E-B213-225221BBF47D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CB76FECC-EF94-4D4E-B213-225221BBF47D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{446D1BA9-77C5-488A-AFF1-121D88A23F6E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{446D1BA9-77C5-488A-AFF1-121D88A23F6E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{446D1BA9-77C5-488A-AFF1-121D88A23F6E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{446D1BA9-77C5-488A-AFF1-121D88A23F6E}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {D4A8717E-7647-476B-8375-F0B6DC506E95}
+	EndGlobalSection
+	GlobalSection(MonoDevelopProperties) = preSolution
+		Policies = $0
+		$0.DotNetNamingPolicy = $1
+		$1.DirectoryNamespaceAssociation = PrefixedHierarchical
+		$0.TextStylePolicy = $2
+		$2.inheritsSet = null
+		$2.scope = text/x-csharp
+		$0.CSharpFormattingPolicy = $3
+		$3.scope = text/x-csharp
+		$0.TextStylePolicy = $4
+		$4.FileWidth = 80
+		$4.TabsToSpaces = True
+		$4.scope = text/plain
+		$0.TextStylePolicy = $5
+		$5.inheritsSet = null
+		$5.scope = text/x-json
+		$0.TextStylePolicy = $6
+		$6.inheritsSet = null
+		$6.scope = text/x-web
+		outputpath = .
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,59 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Update="Properties\launchSettings.json">
+      <CopyToPublishDirectory>Never</CopyToPublishDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="Views\Account\" />
+    <None Remove="Areas\Dietitian\" />
+    <None Remove="Areas\User\" />
+    <None Remove="Areas\User\Controllers\" />
+    <None Remove="Areas\User\Views\" />
+    <None Remove="Areas\User\Views\Dashboard\" />
+    <None Remove="Areas\Dietitian\Controllers\" />
+    <None Remove="Areas\Dietitian\Views\" />
+    <None Remove="Areas\Dietitian\Views\Dashboard\" />
+    <None Remove="Service\" />
+    <None Remove="Views\Dashboard\" />
+    <None Remove="Models\" />
+    <None Remove="Views\Mail\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Views\Account\" />
+    <Folder Include="Areas\Dietitian\" />
+    <Folder Include="Areas\User\" />
+    <Folder Include="Areas\User\Controllers\" />
+    <Folder Include="Areas\User\Views\" />
+    <Folder Include="Areas\User\Views\Dashboard\" />
+    <Folder Include="Areas\Dietitian\Controllers\" />
+    <Folder Include="Areas\Dietitian\Views\" />
+    <Folder Include="Areas\Dietitian\Views\Dashboard\" />
+    <Folder Include="Service\" />
+    <Folder Include="Views\Dashboard\" />
+    <Folder Include="Models\" />
+    <Folder Include="Views\Mail\" />
+    <Folder Include="Models\" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Dietitian.Domain\Dietitian.Domain.csproj">
+      <GlobalPropertiesToRemove></GlobalPropertiesToRemove>
+    </ProjectReference>
+    <ProjectReference Include="..\Dietitian.Data\Dietitian.Data.csproj">
+      <GlobalPropertiesToRemove></GlobalPropertiesToRemove>
+    </ProjectReference>
+    <ProjectReference Include="..\Dietitian.Application\Dietitian.Application.csproj">
+      <GlobalPropertiesToRemove></GlobalPropertiesToRemove>
+    </ProjectReference>
+    <ProjectReference Include="..\Dietitian.Api\Dietitian.Api.csproj">
+      <GlobalPropertiesToRemove></GlobalPropertiesToRemove>
+    </ProjectReference>
+  </ItemGroup>
+</Project>

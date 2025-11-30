@@ -1,0 +1,25 @@
+﻿<Properties StartupConfiguration="{9AE9E517-6A30-43DF-805E-2268F7E34D01}|Default">
+  <Debugger.DebugSourceFolders />
+  <MonoDevelop.Ide.Workspace ActiveConfiguration="Debug" />
+  <MultiItemStartupConfigurations />
+  <MonoDevelop.Ide.Workbench>
+    <Pads>
+      <Pad Id="ProjectPad">
+        <State name="__root__">
+          <Node name="Dietitian" expanded="True">
+            <Node name="Dietitian.Api" selected="True" />
+          </Node>
+        </State>
+      </Pad>
+    </Pads>
+  </MonoDevelop.Ide.Workbench>
+  <MonoDevelop.Ide.DebuggingService.Breakpoints>
+    <BreakpointStore>
+      <Breakpoint file="/Users/yarendemirci/Projects/Dietitian/Dietitian.Web/Controllers/MailController.cs" relfile="Dietitian.Web/Controllers/MailController.cs" line="1" column="1" />
+      <Breakpoint file="/Users/yarendemirci/Projects/Dietitian/Dietitian.Web/Views/Shared/_Layout.cshtml" relfile="Dietitian.Web/Views/Shared/_Layout.cshtml" line="157" column="1" />
+      <Breakpoint file="/Users/yarendemirci/Projects/Dietitian/Dietitian.Web/Controllers/AccountController.cs" relfile="Dietitian.Web/Controllers/AccountController.cs" line="34" column="1" />
+    </BreakpointStore>
+  </MonoDevelop.Ide.DebuggingService.Breakpoints>
+  <MonoDevelop.Ide.ItemProperties.Dietitian.Api PreferredExecutionTarget="/Applications/Google Chrome.app" />
+  <MonoDevelop.Ide.DebuggingService.PinnedWatches />
+</Properties>

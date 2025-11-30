@@ -1,0 +1,12 @@
+/Users/yarendemirci/Projects/Dietitian/Dietitian.Domain/bin/Debug/net6.0/Dietitian.Domain.deps.json
+/Users/yarendemirci/Projects/Dietitian/Dietitian.Domain/bin/Debug/net6.0/Dietitian.Domain.dll
+/Users/yarendemirci/Projects/Dietitian/Dietitian.Domain/bin/Debug/net6.0/Dietitian.Domain.pdb
+/Users/yarendemirci/Projects/Dietitian/Dietitian.Domain/obj/Debug/net6.0/Dietitian.Domain.csproj.AssemblyReference.cache
+/Users/yarendemirci/Projects/Dietitian/Dietitian.Domain/obj/Debug/net6.0/Dietitian.Domain.GeneratedMSBuildEditorConfig.editorconfig
+/Users/yarendemirci/Projects/Dietitian/Dietitian.Domain/obj/Debug/net6.0/Dietitian.Domain.AssemblyInfoInputs.cache
+/Users/yarendemirci/Projects/Dietitian/Dietitian.Domain/obj/Debug/net6.0/Dietitian.Domain.AssemblyInfo.cs
+/Users/yarendemirci/Projects/Dietitian/Dietitian.Domain/obj/Debug/net6.0/Dietitian.Domain.csproj.CoreCompileInputs.cache
+/Users/yarendemirci/Projects/Dietitian/Dietitian.Domain/obj/Debug/net6.0/Dietitian.Domain.dll
+/Users/yarendemirci/Projects/Dietitian/Dietitian.Domain/obj/Debug/net6.0/refint/Dietitian.Domain.dll
+/Users/yarendemirci/Projects/Dietitian/Dietitian.Domain/obj/Debug/net6.0/Dietitian.Domain.pdb
+/Users/yarendemirci/Projects/Dietitian/Dietitian.Domain/obj/Debug/net6.0/ref/Dietitian.Domain.dll

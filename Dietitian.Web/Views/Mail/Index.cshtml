@@ -1,0 +1,21 @@
+﻿@{
+    ViewData["Title"] = "Mail Test";
+}
+<h2>Mail Test</h2>
+
+@if (TempData["msg"] != null)
+{
+    <div class="alert alert-success">@TempData["msg"]</div>
+}
+
+<form asp-action="Send" asp-controller="Mail" method="post">
+    <div class="mb-3">
+        <label class="form-label">Alıcı (to)</label>
+        <input name="to" class="form-control" required />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Reset Link (boş bırakılabilir)</label>
+        <input name="link" class="form-control" />
+    </div>
+    <button type="submit" class="btn btn-primary">Gönder</button>
+</form>

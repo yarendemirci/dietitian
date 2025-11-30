@@ -1,0 +1,190 @@
+﻿@{
+    ViewData["Title"] = "Üye Girişi";
+    Layout = "_Layout";
+}
+
+@section Styles{
+    <style>
+        .auth-page {
+            padding-top: 48px;
+            padding-bottom: 72px;
+        }
+
+        .auth-title {
+            font-weight: 800;
+            letter-spacing: .3px;
+            margin-bottom: 28px;
+            text-align: center;
+        }
+
+        .section-title {
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        /* Ortak: iki panel eşit yükseklik */
+        .equal-card {
+            min-height: 420px;
+        }
+
+        /* ---- Ortak Panel Kartı (arka plan + gradient) ---- */
+        .panel-card {
+            position: relative;
+            border: 0;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #0e1f17; /* görsel gelmezse fallback */
+        }
+
+        .panel-bg {
+            position: absolute;
+            inset: 0;
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+            filter: brightness(.9);
+        }
+
+        .panel-overlay {
+            position: absolute;
+            inset: 0;
+            /* varsayılan gradient */
+            background: linear-gradient(90deg, rgba(0,0,0,.6) 0%, rgba(0,0,0,.35) 50%, rgba(0,0,0,.15) 100%);
+        }
+        /* Sol panel (form) için biraz daha koyu overlay, metin/elemanlar daha rahat görünsün */
+        .panel-overlay--dark {
+            background: linear-gradient(90deg, rgba(0,0,0,.70) 0%, rgba(0,0,0,.45) 55%, rgba(0,0,0,.20) 100%);
+        }
+
+        /* Panel içeriği */
+        .panel-body {
+            position: relative;
+            z-index: 2;
+            padding: 28px;
+            color: #fff;
+            width: 100%;
+        }
+
+        /* Form stilleri */
+        .auth-input {
+            height: 52px;
+            border-radius: 10px;
+            /* beyaz arka plan, koyu overlay üstünde okunaklı */
+            background: #fff;
+        }
+
+        .auth-btn {
+            height: 52px;
+            border-radius: 12px;
+            font-weight: 700;
+        }
+
+        /* Sağ panel metin kutusu genişliği */
+        .benefit-body {
+            max-width: 520px;
+        }
+
+        .benefit-title {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        /* Mobil uyum */
+        @@media (max-width: 992px) {
+            .auth-page {
+                padding-top: 24px;
+            }
+
+            .equal-card {
+                min-height: 360px;
+            }
+
+            .panel-body {
+                padding: 20px;
+            }
+
+            .benefit-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+}
+
+<div class="auth-page container">
+    <h1 class="auth-title">Üye Girişi</h1>
+
+    <div class="row g-4 align-items-stretch">
+        <!-- Oturum Aç (SOL) -->
+        <div class="col-12 col-lg-6 d-flex">
+            <div class="panel-card equal-card w-100 h-100 d-flex">
+                <!-- Arka plan görseli: istediğin görseli koy.
+                     Örn: ~/login-left.jpg yoksa geçici olarak avacado.png kullanabilirsin -->
+                <div class="panel-bg" style="background-image:url('@Url.Content("~/avacado.png")');"></div>
+                <div class="panel-overlay panel-overlay--dark"></div>
+
+                <div class="d-flex align-items-center w-100">
+                    <div class="panel-body">
+                        <h3 class="section-title">Oturum Aç</h3>
+
+                        <form asp-controller="Account" asp-action="Login" method="post">
+                            @Html.AntiForgeryToken()
+                            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                            <div class="mb-3">
+                                <input name="email" type="text" class="form-control auth-input"
+                                       placeholder="E-posta Adresi veya Telefon" autocomplete="username" />
+                            </div>
+
+                            <div class="mb-4">
+                                <input name="password" type="password" class="form-control auth-input"
+                                       placeholder="Şifre" autocomplete="current-password" />
+                            </div>
+
+                            <button type="submit" class="btn btn-dark w-100 auth-btn">Giriş Yap</button>
+
+                            <div class="d-flex justify-content-between mt-3">
+                                <a asp-controller="Account" asp-action="ForgotPassword" class="small text-white text-decoration-underline">Şifremi unuttum?</a>
+
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Yeni Hesap Oluştur (SAĞ) -->
+        <div class="col-12 col-lg-6 d-flex">
+            <div class="panel-card equal-card w-100 h-100 d-flex">
+                <!-- Arka plan görseli -->
+                <div class="panel-bg" style="background-image:url('@Url.Content("~/avacado.png")');"></div>
+                <div class="panel-overlay"></div>
+
+                <div class="d-flex align-items-center w-100">
+                    <div class="panel-body ms-lg-4 benefit-body">
+                        <h3 class="section-title">Yeni Hesap Oluştur</h3>
+                        <div class="benefit-title">Neden Üye Olmalıyım?</div>
+
+                        <ul class="mb-4 ps-3">
+                            <li>Diyet ve Randevu Takibi</li>
+                            <li>Üyelere Özel Fırsatlar</li>
+                            <li>Ve daha fazlası için bize katılın!</li>
+                        </ul>
+
+                        <div class="d-flex gap-2 flex-wrap">
+                            <a class="btn btn-light px-4 py-2 fw-bold"
+                               asp-controller="Account" asp-action="Register" asp-route-role="0">
+                                Kullanıcı/Diyetisyen Olarak Kayıt Ol
+                            </a>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts{
+    <partial name="_ValidationScriptsPartial" />
+}

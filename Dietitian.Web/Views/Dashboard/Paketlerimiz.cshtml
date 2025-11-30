@@ -1,0 +1,222 @@
+﻿@model IEnumerable<Dietitian.Web.Models.PackageViewModel>
+@using Dietitian.Domain.Enum
+@using System.Globalization
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Program";
+
+    var items = (Model ?? Enumerable.Empty<Dietitian.Web.Models.PackageViewModel>())
+                .OrderBy(x => x.Ay)
+                .ToList();
+
+    string Price(decimal v) => string.Format(new CultureInfo("tr-TR"), "{0:N0} ₺", v);
+
+    string ImgFor(PaketTuru t) => t switch
+    {
+        PaketTuru.Online => Url.Content("~/program1.png"),
+        PaketTuru.YuzYuze => Url.Content("~/program2.png"),
+        PaketTuru.Detoks => Url.Content("~/program3.png"),
+        _ => Url.Content("~/program1.png")
+    };
+}
+
+<style>
+    /* Üst adım başlıkları */
+    .step-head {
+        font-weight: 900;
+        font-size: clamp(1.6rem, 1.8vw + .8rem, 2.4rem);
+        color: #d7d7d7
+    }
+
+        .step-head .active {
+            color: #000;
+            border: 2px solid #000;
+            border-radius: 12px;
+            padding: .2rem .8rem
+        }
+
+    /* Kart */
+    .pkg-card {
+        border: 1px solid #e6e6e6;
+        border-radius: 12px;
+        background: #fff;
+    }
+
+    .pkg-media {
+        width: 120px;
+        height: 160px;
+        border-radius: 10px;
+        overflow: hidden;
+        flex: 0 0 120px;
+    }
+
+        .pkg-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+    .old-price {
+        text-decoration: line-through;
+        opacity: .5;
+        font-weight: 700;
+    }
+
+    .new-price {
+        font-weight: 900;
+        font-size: 1.25rem;
+    }
+
+    .badge-cat {
+        font-weight: 900;
+        letter-spacing: .4px;
+    }
+
+    /* Sekme (Gray Green) */
+    .custom-tabs .nav-link {
+        background-color: #4b7054;
+        color: #fff;
+        font-weight: 600;
+        border-radius: 30px;
+        margin: 0 8px;
+        padding: 10px 20px;
+        transition: all 0.3s ease;
+        box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+    }
+
+        .custom-tabs .nav-link:hover {
+            background-color: #3f6047;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 12px rgba(0,0,0,0.25);
+        }
+
+        .custom-tabs .nav-link.active {
+            background-color: #2f4b38;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+        }
+</style>
+
+<div class="container py-4">
+
+    <!-- ÜST ADIM ÇUBUĞU -->
+    <div class="d-flex justify-content-center gap-4 mb-4 step-head">
+        <div class="active">Program</div>
+    </div>
+
+    <!-- KATEGORİ SEKMELERİ -->
+    <ul class="nav nav-pills justify-content-center mb-4 custom-tabs" id="programTabs" role="tablist">
+        <li class="nav-item">
+            <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tab-online" type="button" role="tab">Online</button>
+        </li>
+        <li class="nav-item">
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-yuzyuze" type="button" role="tab">Yüz Yüze</button>
+        </li>
+        <li class="nav-item">
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-detoks" type="button" role="tab">Detoks</button>
+        </li>
+    </ul>
+
+    <div class="tab-content">
+
+        <!-- ONLINE -->
+        <div class="tab-pane fade show active" id="tab-online" role="tabpanel">
+            <!-- 2x2 düzen: md ve üstünde 2 kolon -->
+            <div class="row row-cols-1 row-cols-md-2 row-cols-xl-2 g-4">
+                @foreach (var p in items.Where(x => x.Tur == PaketTuru.Online))
+                {
+                    var img = ImgFor(p.Tur);
+                    <div class="col">
+                        <article class="pkg-card h-100 p-3 d-flex gap-3 align-items-center">
+                            <div class="pkg-media">
+                                <img src="@img" alt="Online Diyet" />
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="badge text-dark bg-warning-subtle border badge-cat mb-2">
+                                    ONLINE <small class="text-muted">Diyet</small>
+                                </div>
+                                <h5 class="mb-1 fw-bold text-truncate">@(p.Baslik ?? "Paket")</h5>
+                                <div class="text-muted mb-3">@(p.Ay) Ay · Toplam @(p.Ay * 4) Seans</div>
+                                <div class="d-flex align-items-center gap-3 mb-2">
+                                    @if (p.EskiFiyat.HasValue && p.EskiFiyat.Value > p.Fiyat)
+                                    {
+                                        <span class="old-price">@Price(p.EskiFiyat.Value)</span>
+                                    }
+                                    <span class="new-price">@Price(p.Fiyat)</span>
+                                </div>
+                                <button class="btn btn-dark px-4" onclick="randevuSec(@p.Id)">Randevu Seç</button>
+                            </div>
+                        </article>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- YÜZ YÜZE -->
+        <div class="tab-pane fade" id="tab-yuzyuze" role="tabpanel">
+            <div class="row row-cols-1 row-cols-md-2 row-cols-xl-2 g-4">
+                @foreach (var p in items.Where(x => x.Tur == PaketTuru.YuzYuze))
+                {
+                    var img = ImgFor(p.Tur);
+                    <div class="col">
+                        <article class="pkg-card h-100 p-3 d-flex gap-3 align-items-center">
+                            <div class="pkg-media">
+                                <img src="@img" alt="Yüz Yüze Diyet" />
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="badge text-dark bg-warning-subtle border badge-cat mb-2">YÜZ YÜZE</div>
+                                <h5 class="mb-1 fw-bold text-truncate">@(p.Baslik ?? "Paket")</h5>
+                                <div class="text-muted mb-3">@(p.Ay) Ay · Toplam @(p.Ay * 4) Seans</div>
+                                <div class="d-flex align-items-center gap-3 mb-2">
+                                    @if (p.EskiFiyat.HasValue && p.EskiFiyat.Value > p.Fiyat)
+                                    {
+                                        <span class="old-price">@Price(p.EskiFiyat.Value)</span>
+                                    }
+                                    <span class="new-price">@Price(p.Fiyat)</span>
+                                </div>
+                                <button class="btn btn-dark px-4" onclick="randevuSec(@p.Id)">Randevu Seç</button>
+                            </div>
+                        </article>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- DETOKS -->
+        <div class="tab-pane fade" id="tab-detoks" role="tabpanel">
+            <div class="row row-cols-1 row-cols-md-2 row-cols-xl-2 g-4">
+                @foreach (var p in items.Where(x => x.Tur == PaketTuru.Detoks))
+                {
+                    var img = ImgFor(p.Tur);
+                    <div class="col">
+                        <article class="pkg-card h-100 p-3 d-flex gap-3 align-items-center">
+                            <div class="pkg-media">
+                                <img src="@img" alt="Detoks Diyet" />
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="badge text-dark bg-warning-subtle border badge-cat mb-2">DETOKS</div>
+                                <h5 class="mb-1 fw-bold text-truncate">@(p.Baslik ?? "Paket")</h5>
+                                <div class="text-muted mb-3">@(p.Ay) Ay · Toplam @(p.Ay * 4) Seans</div>
+                                <div class="d-flex align-items-center gap-3 mb-2">
+                                    @if (p.EskiFiyat.HasValue && p.EskiFiyat.Value > p.Fiyat)
+                                    {
+                                        <span class="old-price">@Price(p.EskiFiyat.Value)</span>
+                                    }
+                                    <span class="new-price">@Price(p.Fiyat)</span>
+                                </div>
+                                <button class="btn btn-dark px-4" onclick="randevuSec(@p.Id)">Randevu Seç</button>
+                            </div>
+                        </article>
+                    </div>
+                }
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    <script>function randevuSec(paketId) {
+            // Sadece takvim sayfasına git
+            window.location.href = `/Dashboard/Randevu?paketId=${encodeURIComponent(paketId)}`;
+        }</script>
+}

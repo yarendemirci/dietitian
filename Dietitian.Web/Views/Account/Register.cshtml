@@ -1,0 +1,136 @@
+﻿@using Dietitian.Domain.Enum
+@{
+    ViewData["Title"] = "Kayıt Ol";
+    var role = (int?)ViewBag.Role ?? 0; // 0=User,1=Dietitian
+    var isDietitian = role == 1;
+    var userFieldsDisplay = isDietitian ? "none" : "block";
+    var initRole = isDietitian ? "1" : "0";
+}
+
+<div class="container mt-5" style="max-width:500px;">
+    <h2 class="text-center mb-4" id="formTitle">
+        @(isDietitian ? "Diyetisyen Kayıt" : "Kullanıcı Kayıt")
+    </h2>
+
+    @if (TempData["RegError"] is string err && !string.IsNullOrEmpty(err))
+    {
+        <div class="alert alert-danger">@err</div>
+    }
+
+    <form id="regForm" method="post" action="@Url.Action("Register","Account")" novalidate>
+        @Html.AntiForgeryToken()
+
+        <!-- Hesap Türü -->
+        <div class="mb-3">
+            <label class="form-label">Hesap Türü</label>
+            <select class="form-select" id="roleSelect" name="role" required>
+                @if (role == 0)
+                {
+                    <option value="0" selected>Kullanıcı</option>
+                    <option value="1">Diyetisyen</option>
+                }
+                else
+                {
+                    <option value="0">Kullanıcı</option>
+                    <option value="1" selected>Diyetisyen</option>
+                }
+            </select>
+        </div>
+
+        <!-- Ortak alanlar -->
+        <div class="mb-3">
+            <label class="form-label">Ad Soyad</label>
+            <input name="fullName" class="form-control" autocomplete="name" required />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">E-posta</label>
+            <input name="email" type="email" class="form-control" autocomplete="email" required />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Şifre</label>
+            <input name="password" type="password" class="form-control" minlength="6" autocomplete="new-password" required />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Doğum Tarihi</label>
+            <input name="dateOfBirth" type="date" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Telefon</label>
+            <input name="phoneNumber" class="form-control" placeholder="+90 5xx xxx xx xx"
+                   inputmode="tel" pattern="^\+?\d[\d\s]{7,}$" required />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Cinsiyet</label>
+            <select name="gender" class="form-select" required>
+                @foreach (var g in Enum.GetValues(typeof(Gender)).Cast<Gender>())
+                {
+                    <option value="@((int)g)">@g</option>
+                }
+            </select>
+        </div>
+
+        <!-- SADECE KULLANICI alanları -->
+        <div id="userFields" style="display:@userFieldsDisplay">
+            <div class="mb-3">
+                <label class="form-label">Boy (cm)</label>
+                <input name="heightCm" type="number" class="form-control" min="50" max="250" step="1" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Mevcut Kilo (kg)</label>
+                <input name="currentWeightKg" type="number" class="form-control" min="20" max="400" step="0.1" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Hedef Kilo (kg)</label>
+                <input name="targetWeightKg" type="number" class="form-control" min="20" max="400" step="0.1" />
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-success w-100" id="submitBtn">
+            @(isDietitian ? "Diyetisyen Olarak Kayıt Ol" : "Kullanıcı Olarak Kayıt Ol")
+        </button>
+    </form>
+</div>
+
+<script>
+const sel = document.getElementById('roleSelect');
+const form = document.getElementById('regForm');
+const title = document.getElementById('formTitle');
+const btn = document.getElementById('submitBtn');
+const userFields = document.getElementById('userFields');
+
+function setRequired(names, on){
+  names.forEach(n=>{
+    const el = form.querySelector(`[name="${n}"]`);
+    if (!el) return;
+    if (on) el.setAttribute("required","required"); else el.removeAttribute("required");
+  });
+}
+
+function applyRoleUI(v){
+  if (v === "1"){ // Dietitian
+    userFields.style.display = "none";
+    title.textContent = "Diyetisyen Kayıt";
+    btn.textContent = "Diyetisyen Olarak Kayıt Ol";
+    setRequired(["heightCm","currentWeightKg","targetWeightKg"], false);
+  } else { // User
+    userFields.style.display = "block";
+    title.textContent = "Kullanıcı Kayıt";
+    btn.textContent = "Kullanıcı Olarak Kayıt Ol";
+    // Gerekirse bu alanları zorunlu yap:
+    // setRequired(["heightCm","currentWeightKg","targetWeightKg"], true);
+  }
+}
+
+// Sunucudan gelen başlangıç rolünü hem UI'ya hem select'e uygula
+sel.value = "@initRole";
+applyRoleUI("@initRole");
+
+sel.addEventListener('change', e => applyRoleUI(e.target.value));
+</script>
